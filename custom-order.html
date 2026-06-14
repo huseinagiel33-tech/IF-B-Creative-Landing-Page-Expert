@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Order - IF-B Creative</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="Asset/style.css">
+    <style>
+        .order-form input, .order-form select, .order-form textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+        .order-form label {
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Asset/contoh logo.png" alt="Logo" class="h-10 w-auto">
+                    <span class="font-bold text-xl">IF-B<span class="text-blue-600"> Creative</span></span>
+                </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html">Beranda</a>
+                <a href="layanan.html">Layanan</a>
+                <a href="portofolio.html">Portofolio</a>
+                <a href="tentang.html">Tentang</a>
+                <a href="custom-order.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Custom Order</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12 max-w-3xl">
+        <h1 class="text-3xl font-bold text-center text-gray-800">Form Custom Order</h1>
+        <p class="text-center text-gray-500 mb-8">Isi brief Anda, kami akan menghubungi via WhatsApp dalam 1x24 jam.</p>
+        
+        <form id="orderForm" class="order-form space-y-6 bg-white p-8 rounded-xl shadow-lg" method="POST" action="https://formspree.io/f/your-form-id" onsubmit="handleFormSubmit(event)">
+            <div>
+                <label>Nama Lengkap</label>
+                <input type="text" name="nama" required>
+            </div>
+            <div>
+                <label>Email</label>
+                <input type="email" name="email" required>
+            </div>
+            <div>
+                <label>Nomor WhatsApp</label>
+                <input type="tel" name="wa" required>
+            </div>
+            <div>
+                <label>Paket yang dipilih</label>
+                <select name="paket">
+                    <option>Silver - Rp 350k</option>
+                    <option>Gold - Rp 650k</option>
+                    <option>Platinum - Rp 1.2jt</option>
+                    <option>Custom Enterprise</option>
+                </select>
+            </div>
+            <div>
+                <label>Deskripsi singkat tentang landing page yang diinginkan</label>
+                <textarea rows="4" name="deskripsi" placeholder="Contoh: Saya butuh landing page untuk jasa kursus coding, memiliki 3 bagian utama, warna biru..."></textarea>
+            </div>
+            <button type="submit" class="bg-blue-600 text-white w-full py-3 rounded-lg font-bold hover:bg-blue-700">Kirim Brief & Lanjut ke Pembayaran</button>
+        </form>
+        <div class="text-center text-sm text-gray-500 mt-4">*Setelah kirim, Anda akan diarahkan ke halaman konfirmasi (simulasi pembayaran Midtrans)</div>
+    </main>
+
+    <script>
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            // Simpan data ke localStorage untuk sementara (atau kirim ke backend)
+            localStorage.setItem('orderBrief', JSON.stringify({
+                nama: document.querySelector('input[name="nama"]').value,
+                email: document.querySelector('input[name="email"]').value,
+                wa: document.querySelector('input[name="wa"]').value,
+                paket: document.querySelector('select[name="paket"]').value,
+                deskripsi: document.querySelector('textarea[name="deskripsi"]').value
+            }));
+            // Redirect ke halaman konfirmasi (yang akan mensimulasikan pembayaran)
+            window.location.href = "konfirmasi.html";
+        }
+    </script>
+</body>
+</html>

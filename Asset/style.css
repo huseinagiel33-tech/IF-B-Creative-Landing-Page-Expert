@@ -1,0 +1,26 @@
+/* assets/css/style.css */
+/* Custom utility tambahan jika diperlukan */
+.faq-answer {
+    transition: all 0.3s ease;
+}
+
+/* Efek hover gambar portofolio */
+.portfolio-card img {
+    transition: transform 0.4s;
+}
+.portfolio-card:hover img {
+    transform: scale(1.05);
+}
+
+/* Scrollbar custom (opsional) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 10px;
+}
+

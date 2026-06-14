@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Detail - Informatics B Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="Asset/style.css">
+</head>
+<body class="bg-gray-50">
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center space-x-2">
+                    <img src="Asset/contoh logo.png" alt="Logo" class="h-10 w-auto">
+                    <span class="font-bold text-xl">IF-B<span class="text-blue-600"> Creative</span></span>
+                </a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-gray-700 hover:text-blue-600">Beranda</a>
+                <a href="layanan.html" class="text-blue-600 font-semibold">Layanan</a>
+                <a href="portofolio.html" class="text-gray-700 hover:text-blue-600">Portofolio</a>
+                <a href="tentang.html" class="text-gray-700 hover:text-blue-600">Tentang</a>
+                <a href="custom-order.html" class="bg-blue-600 text-white px-4 py-2 rounded-lg">Custom Order</a>
+            </div>
+            <button id="mobile-menu-btn" class="block md:hidden text-2xl"><i class="fas fa-bars"></i></button>
+        </nav>
+        <div id="mobile-nav" class="hidden md:hidden bg-white px-6 pb-4 flex flex-col space-y-3">
+            <a href="index.html">Beranda</a>
+            <a href="layanan.html">Layanan</a>
+            <a href="portofolio.html">Portofolio</a>
+            <a href="tentang.html">Tentang</a>
+            <a href="custom-order.html">Custom Order</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <h1 class="text-4xl font-bold text-center text-gray-800">Detail Layanan Teknis</h1>
+        <p class="text-center text-gray-500 mb-12">Kami mengutamakan kode bersih, kecepatan, dan SEO</p>
+
+        <div class="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <i class="fas fa-tachometer-alt text-blue-600 text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">Optimasi Kecepatan (Speed 90+)</h3>
+                <p class="text-gray-600 mt-2">Kami menggunakan teknik lazy loading, minifikasi CSS/JS, dan caching strategy agar landing page Anda cepat diakses dan meningkatkan konversi.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <i class="fas fa-search text-blue-600 text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">SEO Friendly Structure</h3>
+                <p class="text-gray-600 mt-2">Struktur heading yang benar, meta tag lengkap, schema.org, dan URL friendly. Siap bersaing di mesin pencari.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <i class="fas fa-mobile-alt text-blue-600 text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">Fully Responsive</h3>
+                <p class="text-gray-600 mt-2">Desain fluid menggunakan Tailwind CSS yang memastikan tampilan sempurna di semua perangkat: desktop, tablet, dan HP.</p>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+                <i class="fas fa-code text-blue-600 text-4xl mb-4"></i>
+                <h3 class="text-2xl font-bold">Kode Bersih & Modern</h3>
+                <p class="text-gray-600 mt-2">Kami menulis HTML5, CSS3, JavaScript modern. Mudah dikembangkan lebih lanjut oleh tim internal Anda.</p>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <a href="custom-order.html" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 inline-block">Mulai Order Sekarang</a>
+        </div>
+    </main>
+    <footer class="bg-gray-900 text-white py-8 text-center mt-12">
+        <p>&copy; 2026 Informatics B Creative</p>
+    </footer>
+    <script>
+        document.getElementById('mobile-menu-btn')?.addEventListener('click', function() {
+            document.getElementById('mobile-nav').classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
